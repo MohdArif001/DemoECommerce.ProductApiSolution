@@ -1,0 +1,19 @@
+using ProductApi.Infrastructure.DependencyInjection;
+
+var builder = WebApplication.CreateBuilder(args);
+
+// Add services to the container.
+builder.Services.AddControllers();
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddInfrastructureService(builder.Configuration);
+builder.Services.AddSwaggerGen();
+
+
+var app = builder.Build();
+app.UseIntrastructurePolicy();
+app.UseSwagger();
+app.UseSwaggerUI();
+app.UseHttpsRedirection();
+app.UseAuthorization();
+app.MapControllers();
+app.Run();
